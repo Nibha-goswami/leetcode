@@ -1,17 +1,11 @@
-import java.util.Map;
-import java.util.HashMap;
-
 class Solution {
-    public int majorityElement(int[] nums) {
-        Map<Integer,Integer> freq = new HashMap<>();
-        int threshold = nums.length/2;
-        for(int num:nums){
-            int count = freq.getOrDefault(num , 0) +1;
-            freq.put(num,count);
-            if(count> threshold){
-                return num;
-            }
+    public int maxSubArray(int[] nums) {
+        int currentsum = nums[0];
+        int maxsum = nums[0];
+        for(int i = 1; i<nums.length; i++){
+            currentsum = Math.max(nums[i], nums[i]+currentsum);
+            maxsum = Math.max(currentsum,maxsum);
         }
-        return -1;
+        return maxsum;
     }
 }
