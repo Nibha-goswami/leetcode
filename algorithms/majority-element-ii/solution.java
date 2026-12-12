@@ -1,11 +1,39 @@
+import java.util.ArrayList;
+import java.util.List;
+
 class Solution {
-    public int maxSubArray(int[] nums) {
-        int currentsum = nums[0];
-        int maxsum = nums[0];
-        for(int i = 1; i<nums.length; i++){
-            currentsum = Math.max(nums[i], nums[i]+currentsum);
-            maxsum = Math.max(currentsum,maxsum);
+    public List<Integer> majorityElement(int[] nums) {
+        int cand1 = 0, cand2 = 0;
+        int count1 = 0, count2 = 0;
+
+        for (int num : nums) {
+            if (num == cand1) {
+                count1++;
+            } else if (num == cand2) {
+                count2++;
+            } else if (count1 == 0) {
+                cand1 = num;
+                count1 = 1;
+            } else if (count2 == 0) {
+                cand2 = num;
+                count2 = 1;
+            } else {
+                count1--;
+                count2--;
+            }
         }
-        return maxsum;
+        count1 = 0;
+        count2 = 0;
+        for (int num : nums) {
+            if (num == cand1) count1++;
+            else if (num == cand2) count2++;
+        }
+
+        List<Integer> result = new ArrayList<>();
+        int threshold = nums.length / 3;
+        if (count1 > threshold) result.add(cand1);
+        if (count2 > threshold) result.add(cand2);
+
+        return result;
     }
 }
