@@ -1,4 +1,4 @@
-# Majority Element II
+# Maximum Product Subarray
 
 **Difficulty:** Medium
 
