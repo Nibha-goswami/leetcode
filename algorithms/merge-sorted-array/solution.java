@@ -1,51 +1,20 @@
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-
 class Solution {
-    public List<List<Integer>> fourSum(int[] nums, int target) {
-        List<List<Integer>> result = new ArrayList<>();
-        int n = nums.length;
-        if (n < 4) return result;
+    public void merge(int[] nums1, int m, int[] nums2, int n) {
 
-        Arrays.sort(nums);
+        int i = m-1;
+        int j = n-1;
+        int k = m+n-1;
 
-        for (int i = 0; i < n - 3; i++) {
-            if (i > 0 && nums[i] == nums[i - 1]) continue;
-
-            // Pruning: smallest possible sum from i exceeds target
-            if ((long) nums[i] + nums[i + 1] + nums[i + 2] + nums[i + 3] > target) break;
-            // Pruning: largest possible sum with nums[i] is still below target
-            if ((long) nums[i] + nums[n - 3] + nums[n - 2] + nums[n - 1] < target) continue;
-
-            for (int j = i + 1; j < n - 2; j++) {
-                if (j > i + 1 && nums[j] == nums[j - 1]) continue;
-
-                if ((long) nums[i] + nums[j] + nums[j + 1] + nums[j + 2] > target) break;
-                if ((long) nums[i] + nums[j] + nums[n - 2] + nums[n - 1] < target) continue;
-
-                int left = j + 1;
-                int right = n - 1;
-
-                while (left < right) {
-                    long sum = (long) nums[i] + nums[j] + nums[left] + nums[right];
-
-                    if (sum < target) {
-                        left++;
-                    } else if (sum > target) {
-                        right--;
-                    } else {
-                        result.add(Arrays.asList(nums[i], nums[j], nums[left], nums[right]));
-                        left++;
-                        right--;
-
-                        while (left < right && nums[left] == nums[left - 1]) left++;
-                        while (left < right && nums[right] == nums[right + 1]) right--;
-                    }
-                }
+        while(i>=0 && j>=0){
+            if(nums1[i]>nums2[j]){
+                nums1[k--]=nums1[i--];
+            }
+            else{
+                nums1[k--] = nums2[j--];
             }
         }
-
-        return result;
+        while(j>=0){
+            nums1[k--] = nums2[j--];
+        }
     }
 }
