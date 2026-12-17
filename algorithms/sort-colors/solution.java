@@ -1,20 +1,24 @@
 class Solution {
-    public void merge(int[] nums1, int m, int[] nums2, int n) {
+    public void sortColors(int[] nums) {
+        int low = 0;
+        int mid = 0;
+        int high = nums.length -1;
 
-        int i = m-1;
-        int j = n-1;
-        int k = m+n-1;
-
-        while(i>=0 && j>=0){
-            if(nums1[i]>nums2[j]){
-                nums1[k--]=nums1[i--];
+        while(mid<=high){
+            if (nums[mid]==0){
+                int temp = nums[low];
+                nums[low] = nums[mid];
+                nums[mid] = temp;
+                mid++;
+                low++;
+            } else if(nums[mid]==1){
+                mid++;
+            }else{
+                int temp = nums[mid];
+                nums[mid] = nums[high];
+                nums[high] = temp;
+                high--;
             }
-            else{
-                nums1[k--] = nums2[j--];
-            }
-        }
-        while(j>=0){
-            nums1[k--] = nums2[j--];
         }
     }
 }
