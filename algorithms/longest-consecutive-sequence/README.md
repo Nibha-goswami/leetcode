@@ -1,6 +1,6 @@
-# Two Sum
+# Longest Consecutive Sequence
 
-**Difficulty:** Easy
+**Difficulty:** Medium
 
 **Language:** Java
 
