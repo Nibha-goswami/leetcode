@@ -1,24 +1,19 @@
-class Solution {
-    public void sortColors(int[] nums) {
-        int low = 0;
-        int mid = 0;
-        int high = nums.length -1;
+import java.util.HashMap;
+import java.util.Map;
 
-        while(mid<=high){
-            if (nums[mid]==0){
-                int temp = nums[low];
-                nums[low] = nums[mid];
-                nums[mid] = temp;
-                mid++;
-                low++;
-            } else if(nums[mid]==1){
-                mid++;
-            }else{
-                int temp = nums[mid];
-                nums[mid] = nums[high];
-                nums[high] = temp;
-                high--;
-            }
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+       Map<Integer, Integer> map = new HashMap();
+       for(int i=0; i<nums.length; i++){
+        int complement = target - nums[i];
+
+        if(map.containsKey(complement)){
+            return new int[]{map.get(complement),i};
         }
+
+        map.put(nums[i],i);
+
+       }
+       return new int[]{};
     }
 }
