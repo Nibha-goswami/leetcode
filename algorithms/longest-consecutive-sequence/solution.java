@@ -1,19 +1,33 @@
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 class Solution {
-    public int[] twoSum(int[] nums, int target) {
-       Map<Integer, Integer> map = new HashMap();
-       for(int i=0; i<nums.length; i++){
-        int complement = target - nums[i];
-
-        if(map.containsKey(complement)){
-            return new int[]{map.get(complement),i};
+    public int longestConsecutive(int[] nums) {
+        if(nums.length == 0){
+            return 0;
+        }
+        Set<Integer> set = new HashSet<>();
+        for(int num : nums){
+            set.add(num);
         }
 
-        map.put(nums[i],i);
+        int longest = 0;
+         
+        for(int num : set){
+            if(!set.contains(num -1)){
+                int currentnum = num;
+                int currentStreak = 1;
+            
+            while (set.contains(currentnum + 1)) {
+                    currentnum++;
+                    currentStreak++;
+            }
 
-       }
-       return new int[]{};
+                longest = Math.max(longest, currentStreak);
+            }
+        
+        }
+            return longest;
+        
     }
 }
